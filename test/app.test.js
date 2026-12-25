@@ -14,7 +14,8 @@ test('gate check follows the fixed order', () => {
   assert.equal(check(citadel, st({ date: '2026-12-24' }), now).answer, 'unsure');
   assert.equal(check(citadel, st(), { ...now, min: 1200 }).answer, 'hours');
   assert.equal(check(citadel, st({ state: 'closed', reason: 'x' }), { ...now, min: 1200 }).answer, 'closed');
-  assert.equal(check(byId.get('museum-of-islamic-art'), st(), { ...now, min: toMin('16:10') }).answer, 'hours');
+  const withLast = { ...byId.get('museum-of-islamic-art'), hours: { open: '09:00', close: '17:00', last: '16:00' } };
+  assert.equal(check(withLast, st(), { ...now, min: toMin('16:10') }).answer, 'hours');
 });
 test('every governorate gets a sane plan', () => {
   for (const g of GOVS) { const p = makePlan({ gov: g.id, days: 3 }); assert.ok(p.days.length && p.days[0].items.length, g.id); for (const d of p.days) { const ids = d.items.map((i) => byId.get(i.id)); assert.ok(ids.every((x) => x.zone === ids[0].zone)); for (let i = 1; i < d.items.length; i++) assert.ok(d.items[i].t > d.items[i - 1].t); } }

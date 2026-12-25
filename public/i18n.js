@@ -1,13 +1,19 @@
 import { BASE_UI } from './data.js';
 // Every string in Arabic and English. The other six languages cover the core path (data.js) and fall back to English.
 const X = {
-  nile:['النيل','Nile'], plan:['خطتي','Plan'], ask:['اسأل','Ask'], told:['حد قالي','Told me'], more:['المزيد','More'],
+  nile:['النيل','Nile'], moreLangs:['لغات تانية','More languages'], plan:['خطتي','Plan'], ask:['اسأل','Ask'], told:['حد قالي','Told me'], more:['المزيد','More'],
   hero:['انزل مع النيل','Follow the Nile'], find:['دوّر على مكان أو محافظة','Find a place or governorate'], none:['مفيش نتيجة','No results'],
   b0:['الساحل','The coast'], b1:['الدلتا','The Delta'], b2:['العاصمة','The capital'], b3:['القناة وسيناء والبحر الأحمر','Canal, Sinai, Red Sea'], b4:['الصعيد','Upper Egypt'], b5:['الجنوب','The south'],
   places:['مكان','places'], makeDay:['اعمل لي خطة هنا','Plan my trip here'], hotelsHere:['فنادق قريبة','Hotels nearby'], famous:['ابدأ من هنا','Start here'], rest:['وكمان','More places'],
   listen:['اسمع الحكاية','Hear the story'], stop:['وقّف','Stop'], soon:['حكاية المكان ده لسه بتتجهز.','This place’s story is being prepared.'], draft:['مسودة، محتاجة مراجعة متخصص.','Draft, awaiting a specialist’s review.'],
   tickets:['تذاكر الدخول بالجنيه','Entry tickets, EGP'], egyptian:['مصري','Egyptian'], egyptianStudent:['طالب مصري','Egyptian student'], foreign:['أجنبي','Foreign visitor'], foreignStudent:['طالب أجنبي','Foreign student'], resident:['العرب في فئة الأجانب من يناير 2026. المقيم يسأل الشباك.','Arab visitors pay the foreign rate since January 2026. Residents: ask at the window.'],
-  src:['قائمة الوزارة','Ministry list'], recheck:['اتأكد من السعر عند الشباك.','Check the price at the window.'], hours:['المواعيد','Hours'], lastIn:['آخر دخول','Last entry'], noPrice:['السعر مش متسجل عندنا','No price recorded'], noHours:['المواعيد مش متسجلة عندنا','No hours recorded'],
+  src:['المصدر الرسمي','Official source'],
+  srcLine:['المصدر: {u} · آخر تحديث للمصدر {d} · اتقرأ {r}','Source: {u} · source updated {d} · read {r}'],
+  srcLineNoDate:['المصدر: {u} · اتقرأ {r}','Source: {u} · read {r}'],
+  noSource:['مفيش مصدر رسمي مسجل للسعر ولا المواعيد. اللي مكتوب هنا مسودة الفريق.','No official source recorded for price or hours. What is here is the team draft.'],
+  draftNote:['الشرح والحكاية مسودة كتبها الفريق من معرفة عامة، لسه ما راجعهاش متخصص آثار.','This description and story are a team draft written from general knowledge; an antiquities specialist has not reviewed them.'],
+  hotelsDemoNote:['الفنادق هنا عينات تجريبية للعرض بس. مفيش حجز جوه التطبيق، والسعر والمواعيد مش متأكدين.','These hotels are sample records for the demo only. Nothing is bookable in the app, and prices and times are unconfirmed.'],
+  hotelSite:['موقع الفندق','Hotel website'], recheck:['اتأكد من السعر عند الشباك.','Check the price at the window.'], hours:['المواعيد','Hours'], lastIn:['آخر دخول','Last entry'], noPrice:['السعر مش متسجل عندنا','No price recorded'], noHours:['المواعيد مش متسجلة عندنا','No hours recorded'],
   add:['ضيف لخطتي','Add to plan'], added:['اتضاف لخطتك','Added to your plan'], inPlan:['موجود في خطتك','Already in your plan'], fullDay:['اليوم ده مليان، ضيفه ليوم تاني.','That day is full.'], ticketsBtn:['احجز من الموقع الرسمي','Book on the official site'], way:['الطريق','Directions'], driver:['كارت السواق','Driver card'], like:['احفظه لرحلتي','Save for my trip'], liked:['محفوظ','Saved'],
   about:['إيه المكان ده؟','What is it?'], see:['هتشوف إيه؟','What you will see'], howLong:['مدة الزيارة','Time to allow'], about2:['حوالي','about'], before:['قبل ما تروح','Before you go'], nearby:['أماكن جنبه','Nearby'], today:['حالة النهارده','Today'], verifyIt:['سمعت كلام عن المكان؟ اتأكد','Heard something about it? Check'], tip_religious:['البس لبس محتشم، وابعد عن أوقات الصلاة لو جاي تتفرج.','Dress modestly and avoid prayer times if you are sightseeing.'], tip_beach:['اسأل عن حالة البحر، ومتنزلش لو فيه راية حمرا.','Ask about sea conditions and stay out if a red flag is up.'], tip_nature:['خد مياه وواقي شمس، واسأل عن الدليل والتصريح قبل ما تتحرك.','Bring water and sunscreen, and ask about guides and permits before you set out.'], tip_site:['المكان مكشوف. روح بدري، وخد مياه وكاب.','There is little shade. Go early with water and a hat.'],
   askFirst:['اسأل قبل ما تروح','Ask before you go'],
