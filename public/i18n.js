@@ -3,7 +3,7 @@ import { BASE_UI } from './data.js';
 const X = {
   nile:['النيل','Nile'], moreLangs:['لغات تانية','More languages'],
   whoAreYou:['انت مين؟','Who are you?'], who_egyptian:['مصري','Egyptian'], who_foreign:['أجنبي','Foreign visitor'], who_egyptianStudent:['طالب','Student'],
-  yourPrice:['سعرك','your price'], changeIt:['غيّره من حسابي','change it in my account'], plan:['خطتي','Plan'], ask:['اسأل','Ask'], told:['حد قالي','Told me'], more:['المزيد','More'],
+  yourPrice:['سعرك','your price'], otherPrices:['أسعار تانيه','Other prices'], changeIt:['غيّره من حسابي','change it in my account'], plan:['خطتي','Plan'], ask:['اسأل','Ask'], told:['حد قالي','Told me'], more:['المزيد','More'],
   hero:['انزل مع النيل','Follow the Nile'], find:['دوّر على مكان أو محافظة','Find a place or governorate'], none:['مفيش نتيجة','No results'],
   b0:['الساحل','The coast'], b1:['الدلتا','The Delta'], b2:['العاصمة','The capital'], b3:['القناة وسيناء والبحر الأحمر','Canal, Sinai, Red Sea'], b4:['الصعيد','Upper Egypt'], b5:['الجنوب','The south'],
   places:['مكان','places'], makeDay:['اعمل لي خطة هنا','Plan my trip here'], hotelsHere:['فنادق قريبة','Hotels nearby'], famous:['ابدأ من هنا','Start here'], rest:['وكمان','More places'],
