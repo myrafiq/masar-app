@@ -1,0 +1,8 @@
+{
+  "name": "masar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node server.js", "demo": "DEMO_CLOCK=10:00 node server.js", "test": "node --test" }
+}
