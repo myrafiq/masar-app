@@ -1,6 +1,7 @@
 import { GOVS, PLACES } from './data.js';
 import { byId, makePlan, replan, dayCost, toHM, check, travel, visitMins } from './core.js';
 import { STORIES } from './stories.js';
+import { PHOTOS } from './photos.js';
 import { INFO, GOV_INFO } from './info.js';
 import { pickText, base, LANGS, VOICE } from './i18n.js';
 import { scene, BOAT, ICON, chev, mark } from './art.js';
@@ -62,6 +63,10 @@ const tale = (p) => [...(storyOf(p) || [infoOf(p)[0]]), infoOf(p)[1]];
 const tip = (p) => ({ religious: 'tip_religious', beach: 'tip_beach', nature: 'tip_nature' })[p.type] || (p.type === 'site' && p.io === 'out' ? 'tip_site' : '');
 const near = (p) => of(p.g).filter((x) => x.id !== p.id).sort((a, b) => (b.zone === p.zone) - (a.zone === p.zone) || travel(p, a) - travel(p, b)).slice(0, 3);
 const storyOf = (p) => STORIES[p.id]?.[S.lang === 'ar' ? 'ar' : 'en'];
+const photoOf = (p) => PHOTOS[p.id];
+const hero = (p) => photoOf(p) ? `<img class="photo" src="${esc(photoOf(p).f)}" alt="${esc(nm(p))}" loading="lazy" decoding="async">` : scene(p, sky());
+// The licence credit sits directly under the photo: author, licence and the source page.
+const credit = (p) => { const c = photoOf(p); return c ? `<p class="small credit">📷 <a href="${web(c.s)}" target="_blank" rel="noopener">${esc(c.a)}</a> · <a href="${web(c.lu || c.s)}" target="_blank" rel="noopener">${esc(c.l || 'Wikimedia Commons')}</a> · Wikimedia Commons</p>` : ''; };
 const hostOf = (u) => { try { return new URL(u).host.replace(/^www\./, ''); } catch { return String(u || ''); } };
 // Every price and hour row shows where it came from, or says plainly that it has no source yet.
 const srcLine = (p) => p.sourced
@@ -69,8 +74,8 @@ const srcLine = (p) => p.sourced
   : `<p class="small" style="margin-top:8px;color:#7A5200"><b>${t('noSource')}</b></p>`;
 function placeView(id) {
   const p = byId.get(id); if (!p) return river(); const r = stateOf(p), st = storyOf(p), liked = S.likes.includes(id);
-  return `<div class="scene" style="height:56vh;min-height:400px">${scene(p, sky())}<div class="over row between" style="top:calc(22px + var(--top))">${back('g-' + p.g)}<button class="round" data-act="like" data-v="${id}" aria-pressed="${liked}" aria-label="${t(liked ? 'liked' : 'like')}">${liked ? ICON.heartOn : ICON.heart}</button></div></div>
-  <div class="sheet"><div class="col"><h1>${esc(nm(p))}</h1><span class="small">${esc(gname(gov(p.g)))} · ${t('t_' + p.type)}</span></div>
+  return `<div class="scene" style="height:56vh;min-height:400px">${hero(p)}<div class="over row between" style="top:calc(22px + var(--top))">${back('g-' + p.g)}<button class="round" data-act="like" data-v="${id}" aria-pressed="${liked}" aria-label="${t(liked ? 'liked' : 'like')}">${liked ? ICON.heartOn : ICON.heart}</button></div></div>
+  <div class="sheet"><div class="col"><h1>${esc(nm(p))}</h1><span class="small">${esc(gname(gov(p.g)))} · ${t('t_' + p.type)}</span>${credit(p)}</div>
   <div class="col" style="gap:18px"><button class="play" data-act="play" data-v="${id}"><i>${ICON.play}</i><b>${t('listen')}</b><span class="wave" aria-hidden="true">${'<u></u>'.repeat(9)}</span></button>${st ? '' : `<h2>${t('about')}</h2>`}<div class="tale" lang="${S.lang === 'ar' ? 'ar' : 'en'}" dir="${S.lang === 'ar' ? 'rtl' : 'ltr'}">${tale(p).slice(0, -1).map((x) => `<p>${esc(x)}</p>`).join('')}<h2>${t('see')}</h2><p>${esc(tale(p).at(-1))}</p></div><p class="small">${t('draftNote')}</p></div>
   <div><h2>${t('tickets')}</h2>${p.prices ? `<div class="facts">${['foreign', 'foreignStudent', 'egyptian', 'egyptianStudent'].map((k) => `<div><span>${t(k)}</span><b>${p.prices[k] ?? t('noPrice')}</b></div>`).join('')}</div>` : `<p class="small">${t('noPrice')}</p>`}${srcLine(p)}</div>
   <div class="facts"><div><span>${t('howLong')}</span><b>${t('about2')} ${visitMins(p)} ${t('minutes')}</b></div><div><span>${t('hours')}</span><b>${p.hours ? `<bdi dir="ltr">${p.hours.open} – ${p.hours.close}</bdi>` : t('noHours')}</b></div>${p.hours?.last ? `<div><span>${t('lastIn')}</span><b>${p.hours.last}</b></div>` : ''}</div>
