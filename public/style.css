@@ -59,9 +59,9 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 
 /* opening screen */
 .splash{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#0B5C7A}
-.splash-hero{position:relative;flex:1 1 auto;min-height:42vh;overflow:hidden}
+.splash-hero{position:relative;flex:1 1 auto;min-height:36vh;overflow:hidden}
 .splash-hero>svg{display:block;width:100%;height:100%}
-.splash-top{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#fff;padding:26px;background:linear-gradient(180deg,rgba(4,32,40,.10),rgba(4,32,40,.55))}
+.splash-top{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#fff;padding:26px;background:linear-gradient(180deg,rgba(4,32,40,.10),rgba(4,32,40,.55))}
 .app-icon{width:88px;height:88px;border-radius:24px;background:#fff;padding:8px;box-shadow:0 10px 28px rgba(0,0,0,.32)}
 .brand{font-size:2.6rem;font-weight:800;letter-spacing:1px;text-shadow:0 2px 14px rgba(0,0,0,.35);margin:0}
 .tagline{font-size:.95rem;opacity:.95;max-width:24ch;line-height:1.55;margin:0}
